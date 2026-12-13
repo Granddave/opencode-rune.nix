@@ -23,6 +23,31 @@
         default = self.packages.${system}.opencode-rune;
       });
 
+      apps = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+          update = pkgs.writeShellApplication {
+            name = "update";
+            runtimeInputs = with pkgs; [
+              curl
+              jq
+              nix
+            ];
+            text = ''
+              exec ${pkgs.runtimeShell} ${./update.sh} "$PWD"
+            '';
+          };
+        in
+        {
+          update = {
+            type = "app";
+            program = nixpkgs.lib.getExe update;
+            meta.description = "Update the pinned OpenCode Rune release";
+          };
+        }
+      );
+
       checks = forAllSystems (system: {
         inherit (self.packages.${system}) opencode-rune;
       });

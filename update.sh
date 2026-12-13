@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")"
+# The flake runs this script from the read-only Nix store.
+cd "${1:-$(dirname "$0")}"
 
 release=$(curl -fsSL https://api.github.com/repos/anomalyco/opencode-rune/releases/latest)
 version=$(jq -er '.tag_name | capture("^v(?<version>[0-9]+\\.[0-9]+\\.[0-9]+-dev-[0-9]+)$").version' <<< "$release")

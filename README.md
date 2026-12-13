@@ -62,12 +62,12 @@ runtime support on NixOS.
 
 ## Update and verify
 
-Run `./update.sh` with `bash`, `curl`, `jq` and Nix available. It verifies both
-Linux archives against the SHA-256 digests from the latest GitHub release before
-updating `release.json`. The Nixpkgs pin is managed separately in `flake.lock`.
+Run the updater from the checkout root. Nix supplies the tools for `update.sh`,
+which verifies both Linux archives against the latest GitHub release's SHA-256
+digests before updating `release.json`. The Nixpkgs pin lives in `flake.lock`.
 
 ```sh
-./update.sh
+nix run .#update
 nix flake check
 nix run . -- --version
 ```
