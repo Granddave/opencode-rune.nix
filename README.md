@@ -1,7 +1,7 @@
 # OpenCode Rune for Nix
 
-Packages the [OpenCode Rune desktop client](https://github.com/anomalyco/opencode-rune)
-from upstream's Linux `dev` releases for `x86_64-linux` and `aarch64-linux`.
+Packages the [OpenCode Rune desktop client](https://github.com/anomalyco/opencode/tree/dev/packages/desktop)
+from upstream's prebuilt Linux `dev` DEBs for `x86_64-linux` and `aarch64-linux`.
 The package installs `opencode-rune`, its desktop entry, URL handler and icons.
 Rune's bundled CLI stays private to the app, so a separate `opencode` command
 can coexist with it.
@@ -63,8 +63,8 @@ runtime support on NixOS.
 ## Update and verify
 
 Run the updater from the checkout root. Nix supplies the tools for `update.sh`,
-which verifies both Linux archives against the latest GitHub release's SHA-256
-digests before updating `release.json`. The Nixpkgs pin lives in `flake.lock`.
+which resolves the latest dev build and records the version and SHA-256 hashes
+of both versioned DEBs in `release.json`. The Nixpkgs pin lives in `flake.lock`.
 
 ```sh
 nix run .#update
