@@ -1,7 +1,7 @@
 {
-  "version": "0.0.0-dev-1526",
+  "version": "0.0.0-dev-1554",
   "hashes": {
-    "arm64": "sha256-GVI36xiloWbJuNFEP3miSfs2AUgVJH2aoPF3lg4G3Tk=",
-    "amd64": "sha256-sXdHax4tMHvHGp+8DAd3YtAfHeEnVGugYu7i8n/O7rQ="
+    "arm64": "sha256-YYnBSWPLXB1eTKsv6T/5UDxQLipuryNvtSG4cAejnuU=",
+    "amd64": "sha256-/Hh+7q6tmP4haF+dqeO6FjEN8Lk462gECApwHy2AfNY="
   }
 }
